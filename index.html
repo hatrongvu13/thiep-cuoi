@@ -1,0 +1,985 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thiệp Mời Đám Cưới</title>
+
+    <!-- Open Graph Meta Tags -->
+    <meta property="og:title" content="Thiệp Mời Đám Cưới - Hà Trọng Vũ & Nguyễn Thị Mỹ Vân">
+    <meta property="og:description" content="Trân trọng kính mời bạn đến dự lễ thành hôn của chúng tôi - 15.03.2026">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="https://via.placeholder.com/1200x630/C9A86A/FFFFFF?text=Wedding+Invitation">
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Crimson+Text:ital,wght@0,400;0,600;1,400&family=Alex+Brush&display=swap" rel="stylesheet">
+
+    <!-- QR Code Library -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+    <style>
+        :root {
+            --rose-gold: #B76E79;
+            --deep-rose: #8B4654;
+            --cream: #FFF5E6;
+            --ivory: #FFFEF7;
+            --gold: #D4AF37;
+            --deep-gold: #9B7E3F;
+            --charcoal: #2C2C2C;
+            --soft-gray: #6B6B6B;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Crimson Text', serif;
+            background: var(--ivory);
+            color: var(--charcoal);
+            overflow-x: hidden;
+        }
+
+        /* ============ COVER ANIMATION ============ */
+        .cover-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            z-index: 10000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, var(--rose-gold) 0%, var(--deep-rose) 100%);
+            transition: opacity 1s ease, visibility 1s ease;
+        }
+
+        .cover-overlay.hidden {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
+
+        /* Animated Hearts Background */
+        .hearts-container {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+        }
+
+        .heart {
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            opacity: 0.3;
+            animation: float-heart linear infinite;
+        }
+
+        .heart::before,
+        .heart::after {
+            content: '';
+            position: absolute;
+            width: 12px;
+            height: 20px;
+            background: var(--cream);
+            border-radius: 12px 12px 0 0;
+        }
+
+        .heart::before {
+            left: 10px;
+            transform: rotate(-45deg);
+            transform-origin: 0 100%;
+        }
+
+        .heart::after {
+            left: 0;
+            transform: rotate(45deg);
+            transform-origin: 100% 100%;
+        }
+
+        @keyframes float-heart {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.3;
+            }
+            90% {
+                opacity: 0.3;
+            }
+            100% {
+                transform: translateY(-100px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* Cover Content */
+        .cover-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            color: var(--cream);
+            padding: 40px;
+        }
+
+        .cover-rings {
+            width: 120px;
+            height: 120px;
+            margin: 0 auto 40px;
+            position: relative;
+            animation: ring-glow 3s ease-in-out infinite;
+        }
+
+        @keyframes ring-glow {
+            0%, 100% {
+                filter: drop-shadow(0 0 20px rgba(255, 255, 255, 0.3));
+                transform: scale(1);
+            }
+            50% {
+                filter: drop-shadow(0 0 40px rgba(255, 255, 255, 0.6));
+                transform: scale(1.05);
+            }
+        }
+
+        .ring {
+            position: absolute;
+            width: 60px;
+            height: 60px;
+            border: 4px solid var(--gold);
+            border-radius: 50%;
+            box-shadow: inset 0 0 15px rgba(212, 175, 55, 0.3);
+        }
+
+        .ring-left {
+            left: 0;
+            top: 30px;
+            animation: ring-float 4s ease-in-out infinite;
+        }
+
+        .ring-right {
+            right: 0;
+            top: 30px;
+            animation: ring-float 4s ease-in-out infinite 0.5s;
+        }
+
+        .ring::before {
+            content: '';
+            position: absolute;
+            top: -8px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 12px;
+            height: 12px;
+            background: var(--gold);
+            border-radius: 50%;
+            box-shadow: 0 0 10px var(--gold);
+        }
+
+        @keyframes ring-float {
+            0%, 100% {
+                transform: translateY(0) rotate(0deg);
+            }
+            50% {
+                transform: translateY(-10px) rotate(10deg);
+            }
+        }
+
+        .cover-title {
+            font-family: 'Cinzel', serif;
+            font-size: clamp(2rem, 6vw, 4rem);
+            letter-spacing: 0.3em;
+            margin-bottom: 30px;
+            font-weight: 600;
+            text-transform: uppercase;
+            animation: fadeInDown 1s ease-out 0.5s both;
+        }
+
+        .cover-names {
+            font-family: 'Alex Brush', cursive;
+            font-size: clamp(3rem, 8vw, 5rem);
+            color: var(--gold);
+            margin-bottom: 20px;
+            animation: fadeInUp 1s ease-out 0.8s both;
+        }
+
+        .cover-date {
+            font-family: 'Crimson Text', serif;
+            font-size: clamp(1.2rem, 3vw, 1.8rem);
+            letter-spacing: 0.5em;
+            margin-bottom: 50px;
+            animation: fadeIn 1s ease-out 1.1s both;
+        }
+
+        .enter-button {
+            padding: 18px 50px;
+            background: rgba(255, 255, 255, 0.2);
+            border: 2px solid var(--cream);
+            color: var(--cream);
+            font-family: 'Cinzel', serif;
+            font-size: 1rem;
+            letter-spacing: 0.3em;
+            text-transform: uppercase;
+            cursor: pointer;
+            border-radius: 50px;
+            transition: all 0.3s ease;
+            animation: fadeInUp 1s ease-out 1.4s both;
+            backdrop-filter: blur(10px);
+        }
+
+        .enter-button:hover {
+            background: var(--cream);
+            color: var(--deep-rose);
+            transform: scale(1.05);
+            box-shadow: 0 10px 40px rgba(255, 255, 255, 0.3);
+        }
+
+        /* ============ MAIN CONTENT ============ */
+        .main-content {
+            opacity: 0;
+            transition: opacity 1s ease 0.5s;
+        }
+
+        .main-content.visible {
+            opacity: 1;
+        }
+
+        /* Decorative Background */
+        .bg-decoration {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            overflow: hidden;
+        }
+
+        .flower-petal {
+            position: absolute;
+            width: 8px;
+            height: 8px;
+            background: var(--rose-gold);
+            opacity: 0.1;
+            border-radius: 50% 0 50% 0;
+            animation: fall linear infinite;
+        }
+
+        @keyframes fall {
+            0% {
+                transform: translateY(-100px) rotate(0deg);
+                opacity: 0.1;
+            }
+            100% {
+                transform: translateY(100vh) rotate(720deg);
+                opacity: 0;
+            }
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 60px 20px;
+            background: linear-gradient(135deg, var(--ivory) 0%, var(--cream) 100%);
+            position: relative;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background:
+                    radial-gradient(circle at 20% 30%, rgba(183, 110, 121, 0.05) 0%, transparent 50%),
+                    radial-gradient(circle at 80% 70%, rgba(212, 175, 55, 0.05) 0%, transparent 50%);
+            pointer-events: none;
+        }
+
+        .hero-content {
+            max-width: 900px;
+            text-align: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Animated Flourish */
+        .flourish-top,
+        .flourish-bottom {
+            height: 60px;
+            margin: 30px auto;
+            position: relative;
+        }
+
+        .flourish-line {
+            position: absolute;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--rose-gold), transparent);
+            top: 50%;
+            width: 100%;
+            animation: flourish-expand 2s ease-out forwards;
+        }
+
+        @keyframes flourish-expand {
+            from {
+                width: 0;
+            }
+            to {
+                width: 100%;
+            }
+        }
+
+        .flourish-center {
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            transform: translate(-50%, -50%);
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .flourish-diamond {
+            width: 12px;
+            height: 12px;
+            background: var(--rose-gold);
+            transform: rotate(45deg);
+            animation: diamond-pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes diamond-pulse {
+            0%, 100% {
+                box-shadow: 0 0 10px rgba(183, 110, 121, 0.3);
+            }
+            50% {
+                box-shadow: 0 0 25px rgba(183, 110, 121, 0.6);
+            }
+        }
+
+        .guest-greeting {
+            font-family: 'Cinzel', serif;
+            font-size: 0.9rem;
+            letter-spacing: 0.4em;
+            text-transform: uppercase;
+            color: var(--soft-gray);
+            margin-bottom: 20px;
+        }
+
+        .guest-name {
+            font-family: 'Alex Brush', cursive;
+            font-size: clamp(2.5rem, 6vw, 4.5rem);
+            color: var(--rose-gold);
+            margin-bottom: 50px;
+            font-weight: 400;
+        }
+
+        .invitation-card {
+            background: white;
+            padding: 60px 50px;
+            box-shadow:
+                    0 30px 80px rgba(0, 0, 0, 0.08),
+                    inset 0 0 0 1px rgba(183, 110, 121, 0.1);
+            position: relative;
+        }
+
+        .invitation-card::before,
+        .invitation-card::after {
+            content: '';
+            position: absolute;
+            width: 80px;
+            height: 80px;
+        }
+
+        .invitation-card::before {
+            top: 0;
+            left: 0;
+            border-top: 3px solid var(--rose-gold);
+            border-left: 3px solid var(--rose-gold);
+        }
+
+        .invitation-card::after {
+            bottom: 0;
+            right: 0;
+            border-bottom: 3px solid var(--rose-gold);
+            border-right: 3px solid var(--rose-gold);
+        }
+
+        .invitation-text {
+            font-size: 1.15rem;
+            line-height: 2.2;
+            color: var(--soft-gray);
+            margin-bottom: 40px;
+        }
+
+        .couple-names {
+            font-family: 'Alex Brush', cursive;
+            font-size: clamp(3rem, 7vw, 5rem);
+            color: var(--deep-rose);
+            margin: 40px 0;
+            line-height: 1.3;
+        }
+
+        .ampersand {
+            font-family: 'Alex Brush', cursive;
+            font-size: clamp(3.5rem, 8vw, 6rem);
+            color: var(--gold);
+            display: block;
+            margin: 20px 0;
+            animation: ampersand-rotate 4s ease-in-out infinite;
+        }
+
+        @keyframes ampersand-rotate {
+            0%, 100% {
+                transform: rotate(0deg);
+            }
+            50% {
+                transform: rotate(5deg);
+            }
+        }
+
+        /* Event Details */
+        .events-section {
+            padding: 100px 20px;
+            background: white;
+        }
+
+        .section-title {
+            font-family: 'Cinzel', serif;
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            text-align: center;
+            color: var(--deep-rose);
+            margin-bottom: 20px;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+        }
+
+        .section-subtitle {
+            font-family: 'Alex Brush', cursive;
+            font-size: clamp(1.8rem, 4vw, 3rem);
+            text-align: center;
+            color: var(--gold);
+            margin-bottom: 80px;
+        }
+
+        .events-container {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: grid;
+            gap: 50px;
+        }
+
+        .event-card {
+            background: linear-gradient(135deg, var(--ivory) 0%, white 100%);
+            padding: 50px 40px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.06);
+            position: relative;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .event-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 30px 80px rgba(0, 0, 0, 0.1);
+        }
+
+        .event-icon {
+            font-size: 3rem;
+            margin-bottom: 25px;
+            display: block;
+            animation: bounce-icon 3s ease-in-out infinite;
+        }
+
+        @keyframes bounce-icon {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+
+        .event-label {
+            font-family: 'Cinzel', serif;
+            font-size: 0.85rem;
+            letter-spacing: 0.3em;
+            text-transform: uppercase;
+            color: var(--rose-gold);
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+
+        .event-title {
+            font-family: 'Crimson Text', serif;
+            font-size: 2.2rem;
+            color: var(--charcoal);
+            margin-bottom: 25px;
+            font-weight: 600;
+        }
+
+        .event-details {
+            font-size: 1.1rem;
+            line-height: 2;
+            color: var(--soft-gray);
+        }
+
+        .event-time {
+            font-size: 1.4rem;
+            color: var(--deep-rose);
+            font-weight: 600;
+            margin-top: 20px;
+            font-style: italic;
+        }
+
+        /* QR Section */
+        .qr-section {
+            padding: 100px 20px;
+            background: linear-gradient(135deg, var(--cream) 0%, var(--ivory) 100%);
+        }
+
+        .qr-grid {
+            max-width: 1000px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 50px;
+        }
+
+        .qr-card {
+            background: white;
+            padding: 50px 30px;
+            text-align: center;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.08);
+            transition: transform 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .qr-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(90deg, var(--rose-gold), var(--gold));
+        }
+
+        .qr-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .qr-icon {
+            font-size: 3rem;
+            margin-bottom: 20px;
+        }
+
+        .qr-title {
+            font-family: 'Cinzel', serif;
+            font-size: 1.5rem;
+            color: var(--deep-rose);
+            margin-bottom: 10px;
+            letter-spacing: 0.1em;
+        }
+
+        .qr-subtitle {
+            font-family: 'Crimson Text', serif;
+            font-size: 0.95rem;
+            color: var(--soft-gray);
+            margin-bottom: 30px;
+            font-style: italic;
+        }
+
+        .qr-wrapper {
+            display: inline-block;
+            padding: 20px;
+            background: var(--cream);
+            border-radius: 10px;
+            margin-bottom: 25px;
+        }
+
+        .qr-info {
+            font-size: 0.95rem;
+            line-height: 1.8;
+            color: var(--soft-gray);
+        }
+
+        .qr-info strong {
+            color: var(--charcoal);
+            font-weight: 600;
+        }
+
+        /* Footer */
+        .footer {
+            padding: 80px 20px;
+            background: var(--deep-rose);
+            color: var(--cream);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .footer::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background:
+                    radial-gradient(circle at 30% 50%, rgba(212, 175, 55, 0.1) 0%, transparent 50%),
+                    radial-gradient(circle at 70% 50%, rgba(255, 255, 255, 0.05) 0%, transparent 50%);
+            pointer-events: none;
+        }
+
+        .footer-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .footer-message {
+            font-family: 'Alex Brush', cursive;
+            font-size: clamp(2.5rem, 6vw, 4rem);
+            color: var(--gold);
+            margin-bottom: 20px;
+        }
+
+        .footer-text {
+            font-family: 'Crimson Text', serif;
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            opacity: 0.9;
+        }
+
+        .footer-divider {
+            width: 150px;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--gold), transparent);
+            margin: 40px auto;
+        }
+
+        .hashtag {
+            font-family: 'Cinzel', serif;
+            font-size: 1.1rem;
+            letter-spacing: 0.2em;
+            color: var(--gold);
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .invitation-card {
+                padding: 40px 25px;
+            }
+
+            .event-card {
+                padding: 35px 25px;
+            }
+
+            .qr-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+<!-- Cover Overlay -->
+<div class="cover-overlay" id="coverOverlay">
+    <!-- Animated Hearts Background -->
+    <div class="hearts-container" id="heartsContainer"></div>
+
+    <div class="cover-content">
+        <div class="cover-rings">
+            <div class="ring ring-left"></div>
+            <div class="ring ring-right"></div>
+        </div>
+
+        <h1 class="cover-title">Wedding</h1>
+        <div class="cover-names">Hà Trọng Vũ & Nguyễn Thị Mỹ Vân</div>
+        <div class="cover-date">15 • 03 • 2026</div>
+
+        <button class="enter-button" onclick="enterInvitation()">
+            Xem Thiệp Mời
+        </button>
+    </div>
+</div>
+
+<!-- Background Decoration -->
+<div class="bg-decoration" id="bgDecoration"></div>
+
+<!-- Main Content -->
+<div class="main-content" id="mainContent">
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <div class="flourish-top">
+                <div class="flourish-line"></div>
+                <div class="flourish-center">
+                    <div class="flourish-diamond"></div>
+                </div>
+            </div>
+
+            <p class="guest-greeting">Trân Trọng Kính Mời</p>
+            <h2 class="guest-name" id="guestNameDisplay">Quý Khách</h2>
+
+            <div class="invitation-card">
+                <p class="invitation-text">
+                    Cùng gia đình, chúng tôi trân trọng kính mời<br>
+                    Quý khách đến dự tiệc chung vui cùng gia đình
+                </p>
+
+                <div class="couple-names">
+                    Hà Trọng Vũ
+                    <span class="ampersand">&</span>
+                    Nguyễn Thị Mỹ Vân
+                </div>
+
+                <p class="invitation-text">
+                    Sự hiện diện của Quý khách là niềm vinh hạnh<br>
+                    cho gia đình chúng tôi
+                </p>
+            </div>
+
+            <div class="flourish-bottom">
+                <div class="flourish-line"></div>
+                <div class="flourish-center">
+                    <div class="flourish-diamond"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Events Section -->
+    <section class="events-section">
+        <h2 class="section-title">Chương Trình</h2>
+        <p class="section-subtitle">Wedding Events</p>
+
+        <div class="events-container">
+            <div class="event-card">
+                <span class="event-icon">🏮</span>
+                <p class="event-label">Lễ Vu Quy</p>
+                <h3 class="event-title">Nhà Gái</h3>
+                <div class="event-details">
+                    📅 <strong>Chủ Nhật, 15 tháng 03 năm 2026</strong><br>
+                    <span style="font-style: italic; font-size: 0.95rem;">
+                            (Nhằm ngày 26 tháng 01 năm Ất Tỵ)
+                        </span>
+                    <div class="event-time">⏰ 07:00 Sáng</div>
+                    📍 123 Đường Láng, Đống Đa, Hà Nội
+                </div>
+            </div>
+
+            <div class="event-card">
+                <span class="event-icon">💒</span>
+                <p class="event-label">Lễ Thành Hôn</p>
+                <h3 class="event-title">Nhà Trai</h3>
+                <div class="event-details">
+                    📅 <strong>Chủ Nhật, 15 tháng 03 năm 2026</strong><br>
+                    <span style="font-style: italic; font-size: 0.95rem;">
+                            (Nhằm ngày 26 tháng 01 năm Ất Tỵ)
+                        </span>
+                    <div class="event-time">⏰ 11:00 Trưa</div>
+                    📍 Trung Tâm Hội Nghị Tiệc Cưới<br>
+                    123 Đường Láng, Đống Đa, Hà Nội
+                </div>
+            </div>
+
+            <div class="event-card">
+                <span class="event-icon">🥂</span>
+                <p class="event-label">Tiệc Chung Vui</p>
+                <h3 class="event-title">Tiệc Cưới</h3>
+                <div class="event-details">
+                    📅 <strong>Chủ Nhật, 15 tháng 03 năm 2026</strong><br>
+                    <span style="font-style: italic; font-size: 0.95rem;">
+                            (Nhằm ngày 26 tháng 01 năm Ất Tỵ)
+                        </span>
+                    <div class="event-time">⏰ 18:00 Tối</div>
+                    📍 Trung Tâm Hội Nghị Tiệc Cưới<br>
+                    123 Đường Láng, Đống Đa, Hà Nội
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- QR Section -->
+    <section class="qr-section">
+        <h2 class="section-title">Thông Tin</h2>
+        <p class="section-subtitle">Additional Information</p>
+
+        <div class="qr-grid">
+            <div class="qr-card">
+                <div class="qr-icon">📍</div>
+                <h3 class="qr-title">Bản Đồ</h3>
+                <p class="qr-subtitle">Chỉ đường đến địa điểm</p>
+                <div class="qr-wrapper">
+                    <div id="qrLocation"></div>
+                </div>
+                <div class="qr-info">
+                    Quét mã QR để xem<br>
+                    chỉ đường trên Google Maps
+                </div>
+            </div>
+
+            <div class="qr-card">
+                <div class="qr-icon">💝</div>
+                <h3 class="qr-title">Mừng Cưới</h3>
+                <p class="qr-subtitle">Gửi lời chúc tốt đẹp</p>
+                <div class="qr-wrapper">
+                    <div id="qrPayment"></div>
+                </div>
+                <div class="qr-info">
+                    <strong>Ngân hàng:</strong> MB Bank<br>
+                    <strong>Số TK:</strong> 0943561685<br>
+                    <strong>Chủ TK:</strong> Hà Trọng Vũ
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <p class="footer-message">Thank You</p>
+            <p class="footer-text">Trân trọng cảm ơn Quý khách</p>
+            <div class="footer-divider"></div>
+            <p class="hashtag">#HaTrongVu&NguyenThiMyVan2026</p>
+        </div>
+    </footer>
+</div>
+
+<script>
+    // Create floating hearts
+    function createHearts() {
+        const container = document.getElementById('heartsContainer');
+        const heartCount = 20;
+
+        for (let i = 0; i < heartCount; i++) {
+            const heart = document.createElement('div');
+            heart.className = 'heart';
+            heart.style.left = Math.random() * 100 + '%';
+            heart.style.animationDuration = (Math.random() * 10 + 10) + 's';
+            heart.style.animationDelay = Math.random() * 5 + 's';
+            container.appendChild(heart);
+        }
+    }
+
+    // Create falling petals
+    function createPetals() {
+        const container = document.getElementById('bgDecoration');
+        const petalCount = 30;
+
+        for (let i = 0; i < petalCount; i++) {
+            const petal = document.createElement('div');
+            petal.className = 'flower-petal';
+            petal.style.left = Math.random() * 100 + '%';
+            petal.style.animationDuration = (Math.random() * 15 + 15) + 's';
+            petal.style.animationDelay = Math.random() * 10 + 's';
+            container.appendChild(petal);
+        }
+    }
+
+    // Enter invitation
+    function enterInvitation() {
+        document.getElementById('coverOverlay').classList.add('hidden');
+        document.getElementById('mainContent').classList.add('visible');
+        document.body.style.overflow = 'auto';
+    }
+
+    // Get guest name from URL with UTF-8 support
+    function getGuestName() {
+        const urlParams = new URLSearchParams(window.location.search);
+        const guestName = urlParams.get('name');
+
+        if (guestName) {
+            // UTF-8 support - no need to decode, URLSearchParams handles it
+            document.getElementById('guestNameDisplay').textContent = guestName;
+        }
+    }
+
+    // Generate QR Codes
+    function generateQRCodes() {
+        const locationURL = 'https://maps.google.com/?q=21.0278,105.8342';
+        new QRCode(document.getElementById('qrLocation'), {
+            text: locationURL,
+            width: 180,
+            height: 180,
+            colorDark: '#8B4654',
+            colorLight: '#ffffff',
+            correctLevel: QRCode.CorrectLevel.H
+        });
+
+        const vietQRLink = 'https://img.vietqr.io/image/970436-1234567890-compact.png?amount=0&addInfo=Mung%20cuoi';
+        new QRCode(document.getElementById('qrPayment'), {
+            text: vietQRLink,
+            width: 180,
+            height: 180,
+            colorDark: '#8B4654',
+            colorLight: '#ffffff',
+            correctLevel: QRCode.CorrectLevel.H
+        });
+    }
+
+    // Initialize
+    window.addEventListener('DOMContentLoaded', function() {
+        createHearts();
+        createPetals();
+        getGuestName();
+        generateQRCodes();
+        document.body.style.overflow = 'hidden';
+    });
+
+    // Example sharing function
+    function shareInvitation(guestName) {
+        const baseURL = window.location.origin + window.location.pathname;
+        const shareURL = baseURL + '?name=' + encodeURIComponent(guestName);
+
+        if (navigator.share) {
+            navigator.share({
+                title: 'Thiệp Mời Đám Cưới',
+                text: 'Trân trọng kính mời ' + guestName + ' đến dự lễ thành hôn của chúng tôi',
+                url: shareURL
+            });
+        } else {
+            // Fallback: copy to clipboard
+            navigator.clipboard.writeText(shareURL);
+            alert('Đã copy link thiệp mời!');
+        }
+    }
+</script>
+</body>
+</html>
